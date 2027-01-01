@@ -14,4 +14,4 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon0 libfontconfig1
       - run: pip install PySide6
       - run: python awg_gui.py --selftest
-      - run: bash -n setup.sh
+      - run: bash -n setup.sh && bash -n root.sh

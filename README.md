@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="amneziawg-gui: one-click AmneziaWG for Linux desktops" width="100%">
+<img src="assets/banner.svg" alt="amneziawg-gui: a small VPN switch for Linux desktops" width="100%">
 
-### A native Linux desktop app for AmneziaWG: import a `.conf`, click the glowing button, you're through.
+### A native Linux desktop app for AmneziaWG: drop in a `.conf`, flip its switch, you're through.
 
 <a href="https://github.com/P-Khodadust/amneziawg-gui/actions/workflows/selftest.yml"><img alt="Selftest" src="https://github.com/P-Khodadust/amneziawg-gui/actions/workflows/selftest.yml/badge.svg"></a>
-<a href="https://github.com/P-Khodadust/amneziawg-gui/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/P-Khodadust/amneziawg-gui?style=flat-square&color=2ee6a8&label=release"></a>
+<a href="https://github.com/P-Khodadust/amneziawg-gui/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/P-Khodadust/amneziawg-gui?style=flat-square&color=1f4fe0&label=release"></a>
 <img alt="Linux" src="https://img.shields.io/badge/Linux-Fedora%20%C2%B7%20KDE%20Plasma-294172?style=flat-square&logo=fedora&logoColor=white">
 <img alt="Python 3.12+" src="https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white">
 <img alt="PySide6" src="https://img.shields.io/badge/Qt%206-PySide6-41CD52?style=flat-square&logo=qt&logoColor=white">
-<img alt="AmneziaWG 3.x" src="https://img.shields.io/badge/AmneziaWG-3.x-2ee6a8?style=flat-square">
+<img alt="AmneziaWG 3.x" src="https://img.shields.io/badge/AmneziaWG-3.x-1f4fe0?style=flat-square">
 <img alt="No root GUI" src="https://img.shields.io/badge/GUI%20runs%20as-your%20user-3fb950?style=flat-square">
 <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
 
@@ -19,7 +19,7 @@
 
 ---
 
-A small, single-file desktop client (Python + Qt 6) for [AmneziaWG](https://github.com/amnezia-vpn), the
+A small desktop client (Python + Qt Quick) for [AmneziaWG](https://github.com/amnezia-vpn), the
 WireGuard fork with traffic obfuscation that keeps working where plain WireGuard gets blocked. It drives the
 official `awg-quick` tooling through systemd, so tunnels are real system services: **closing the window never
 drops your VPN**, and the GUI itself never runs as root.
@@ -35,35 +35,40 @@ tunnel that routes the server through itself, or an overloaded path can all leav
 
 ## 🪄 The fix
 
-One window, one button, and a status you can trust:
+One small window, one switch per tunnel, and a status you can trust:
 
-- the button reflects the **systemd** state of `awg-quick@NAME.service`, so it matches reality,
-- **"Connected" means bytes are coming back** from the server; if nothing returns within 10 s it says
-  **"No reply from server"** instead of pretending,
-- the **exit IP and country** are re-checked on every connect and disconnect, so you can see where you appear from.
+- each switch follows the **systemd** state of `awg-quick@NAME.service`, so it matches reality,
+- **"Connected" means the server answers.** If nothing comes back, the screen says **"No reply from server"** and for
+  how long, and the tunnel is restarted for you,
+- the **exit country and IP** are checked again after every connect and disconnect, so you see where you appear from.
 
 ## ✨ Features
 
 | | |
 |:--|:--|
-| ⏻ **One-click power button** | glows green when connected, spins amber while connecting, red when it fails (Space/Enter work too) |
-| 📈 **Live traffic** | download/upload speed, totals and a 60-second graph, read straight from the kernel |
-| 🌍 **Exit IP check** | your public IP and country after every change, via Cloudflare's trace endpoint (no API key, no rate limits) |
-| 🩺 **Honest status** | "No reply from server" when the tunnel is up but silent, plus the systemd log when a connect fails |
-| 🧭 **Tray icon** | colour shows the state, right-click to connect/disconnect, click to show/hide; closing hides to the tray |
-| 📥 **Import & remove** | pick a `.conf`, name it, enter your password once; configs are stored root-only (`0600`) |
-| 🔁 **Split-tunnel loop fix** | if your `AllowedIPs` would route the server into its own tunnel, a host route for it is added on import |
-| 🛡️ **No root GUI** | a tiny polkit rule lets *only your user* start/stop *only* `awg-quick@*` units, no password |
-| 🪶 **Small** | one Python file, no dependencies beyond PySide6, single-instance, tunnels survive the app closing |
+| 🎚️ **A switch per tunnel** | all your tunnels in one list; turning one on turns the other off |
+| 📈 **Live screen** | exit country and IP, speeds, a one-minute graph, and the delay through the tunnel |
+| 🔄 **Reconnects by itself** | when the server stops answering for 25 seconds, with longer pauses if it stays dead |
+| 🕵️ **WebRTC leak block** | browsers can't ask a STUN server for your address outside the tunnel; on for new tunnels |
+| 🐢 **Download cap** | a knob that keeps big downloads from freezing everything else (CAKE, 2 to 200 Mbit/s) |
+| 🚀 **Start with the computer** | connects at boot, before you log in |
+| 📊 **Data used** | per tunnel, for each of the last seven days and this month |
+| 📥 **Easy import** | drop a `.conf`, or paste a config or an Amnezia `vpn://` link, and read it before it is saved |
+| ✏️ **Edit, rename, export** | in the app; it warns you when a new config wants to run its own commands as root |
+| ⚠️ **Warnings** | another VPN is on, the server went quiet, or the tunnel dropped |
+| ⏱️ **Speed test and log** | measured through the tunnel itself; the log is the real systemd journal |
+| 🔁 **Split-tunnel loop fix** | if your `AllowedIPs` would route the server into its own tunnel, a host route for it is added |
+| 🧭 **Tray icon** | its colour shows the state, its menu has every tunnel; closing the window hides it there |
+| 🛡️ **No root GUI** | switching needs no password; changes go through one short, checked root script |
 
 ## 📸 Screenshots
 
 | | | |
 |:-:|:-:|:-:|
-| <img src="assets/screenshots/connected.png" alt="Connected with live traffic graph" width="260"> | <img src="assets/screenshots/connecting.png" alt="Connecting" width="260"> | <img src="assets/screenshots/no-reply.png" alt="Tunnel up but the server never answered" width="260"> |
-| **Connected, live traffic** | **Connecting** | **Up, but no reply from server** |
+| <img src="assets/screenshots/home.png" alt="Connected: exit country, speeds, traffic graph and a switch per tunnel" width="260"> | <img src="assets/screenshots/settings.png" alt="Settings of one tunnel, with the download cap knob and data used" width="260"> | <img src="assets/screenshots/no-reply.png" alt="The tunnel is up but the server does not answer" width="260"> |
+| **Connected** | **Settings of a tunnel** | **Up, but no reply** |
 
-<p align="center"><img src="assets/screenshots/tray.png" alt="Tray icon states: off, connecting, connected, failed" width="560"></p>
+<p align="center"><img src="assets/screenshots/tray.png" alt="Tray icon: off, connecting, connected, no reply or failed" width="560"></p>
 
 ## 📦 Install
 
@@ -79,11 +84,14 @@ sed "s|@APP@|$PWD/awg_gui.py|" amneziawg-gui.desktop > ~/.local/share/applicatio
 Prefer a download? Grab `amneziawg-gui-<version>.tar.gz` from the [latest release](https://github.com/P-Khodadust/amneziawg-gui/releases/latest),
 extract it somewhere permanent (the launcher points at it), and run the same last two commands inside it.
 
-`setup.sh` (one time, as root) enables the [`tigro/amneziawg`](https://copr.fedorainfracloud.org/coprs/tigro/amneziawg/)
-Copr, installs `amneziawg-tools`, the `amneziawg-dkms` kernel module and PySide6, builds the module for your
-running kernel, and adds the polkit rule.
+**Updating from 1.x?** Run `sudo bash setup.sh "$USER"` once more. It skips the packages you already have and installs
+the new root script. Without it the app still works, but asks for your password on every change.
 
-Then open **AmneziaWG** from your app menu, press **+**, pick your `.conf`, and hit the button. ✨
+`setup.sh` (as root) enables the [`tigro/amneziawg`](https://copr.fedorainfracloud.org/coprs/tigro/amneziawg/)
+Copr, installs `amneziawg-tools`, the `amneziawg-dkms` kernel module and PySide6, builds the module for your
+running kernel, and adds the polkit rule and the root script.
+
+Then open **AmneziaWG** from your app menu, press **Add a tunnel**, and flip its switch. ✨
 
 > The Copr is third-party. When this was written, its source tarballs were byte-identical to the official
 > `amnezia-vpn` GitHub release tags. Check again before you trust it.
@@ -92,28 +100,39 @@ Then open **AmneziaWG** from your app menu, press **+**, pick your `.conf`, and 
 
 ```mermaid
 flowchart LR
-    G["🖥️ awg_gui.py<br/>(your user)"] -- "systemctl start / stop<br/>no password (polkit)" --> U["⚙️ awg-quick@NAME.service"]
+    G["🖥️ awg_gui.py + awg_gui.qml<br/>(your user)"] -- "systemctl start / stop / restart<br/>no password (polkit)" --> U["⚙️ awg-quick@NAME.service"]
     U --> Q["awg-quick up<br/>/etc/amnezia/amneziawg/NAME.conf"]
     Q --> K["🧩 amneziawg<br/>kernel module"]
-    G -- "import / remove<br/>pkexec (password)" --> C[("🔒 root-only<br/>configs")]
+    G -- "add, edit, boot, cap, WebRTC<br/>pkexec (password)" --> R["🔑 root.sh"]
+    R --> C[("🔒 root-only<br/>configs")]
+    R --> D["systemd drop-in<br/>cap and WebRTC block"]
+    D --> U
     G -. "reads" .-> S["/sys/class/net/NAME/statistics"]
 ```
 
 | File | Role |
 |:--|:--|
-| `awg_gui.py` | the whole app: window, tray icon, polling, import/remove, exit-IP check, `--selftest` |
-| `setup.sh` | one-time root setup: packages, kernel module, polkit rule |
+| `awg_gui.py` | the backend: polling, reconnecting, data used, import, tray icon, `--selftest` |
+| `awg_gui.qml` | the window |
+| `root.sh` | everything that runs as root, with every argument checked |
+| `amneziawg-gui.policy` | the polkit action for it, so the password is asked once in a while and not for every click |
+| `setup.sh` | root setup: packages, kernel module, polkit rule, `root.sh` |
 | `amneziawg-gui.desktop` | app-menu launcher template (`@APP@` is filled in at install) |
-| `arrow.svg` | the drop-down arrow for the dark theme |
+
+**The WebRTC block** is one nftables rule that lives exactly as long as the tunnel. WebRTC asks STUN servers "what is my
+address?", and STUN packets carry a fixed cookie, so the rule can drop them on any port when they leave through anything
+but the tunnel. If the rule can't be loaded, the tunnel doesn't start.
 
 ## 🔒 Security model
 
-- **Configs hold private keys**, so they live in `/etc/amnezia/amneziawg/` as `root:root 0600`. The GUI can't read
-  them. It only remembers tunnel *names* in `~/.config/amneziawg-gui/tunnels`.
+- **Configs hold private keys**, so they live in `/etc/amnezia/amneziawg/` as `root:root 0600`. The GUI can't read them
+  without your password. `~/.config/amneziawg-gui/` holds only tunnel *names*, data used and the reconnect switches.
 - **The polkit rule is narrow:** one user, a local active session, the verbs `start`/`stop`/`restart`, and unit
   names matching `^awg-quick@[A-Za-z0-9_.-]{1,15}\.service$`. Because you can't write the configs, you can't use
   it to run their `PostUp` hooks as root.
-- **Importing and removing** go through `pkexec` and ask for your password every time.
+- **Every other change** goes through `root.sh` with your password. With `setup.sh` done, polkit remembers it for about
+  five minutes, for this app only.
+- **A config can run commands as root** through its `PostUp` lines. The app shows them in red before you save a new one.
 
 ## 🩺 Troubleshooting
 
@@ -122,7 +141,7 @@ flowchart LR
 
 Another VPN is usually in the way. Kill-switch firewalls (for example Windscribe's "Firewall") block every
 tunnel except their own, and TUN-mode proxies fight over routes. Disconnect them **and** turn their firewall
-off, then reconnect.
+off, then reconnect. The screen names the other VPN when it can see it.
 </details>
 
 <details>
@@ -141,25 +160,21 @@ PostDown = ip -4 route del SERVER_IP/32 || true
 <details>
 <summary><b>Big downloads stall, app updates fail, ping jumps to seconds</b></summary>
 
-That's bufferbloat on the path to your server: at full speed a queue fills up and everything waits behind it.
-Cap the tunnel just below that speed with CAKE (needs `iproute-tc`), under `[Interface]`:
+That's bufferbloat on the path to your server: at full speed a queue fills up and everything waits behind it. Open the
+tunnel's settings, run the speed test with the **Download cap** off, then set the knob to around 80% of the result.
 
-```ini
-PostUp = ip link del ifbawg 2>/dev/null || true; ip link add ifbawg type ifb && ip link set ifbawg up && tc qdisc add dev %i handle ffff: ingress && tc filter add dev %i parent ffff: matchall action mirred egress redirect dev ifbawg && tc qdisc add dev ifbawg root cake bandwidth 12mbit besteffort || echo "[!] shaping not applied" >&2
-PreDown = ip link del ifbawg 2>/dev/null || true
-```
-
-Pick a rate around 80% of what the tunnel reaches unshaped. Keep the `|| true`: `awg-quick` runs hooks with
-`set -e`, so any failing command stops the tunnel from coming up.
+Did you paste the `ifbawg` lines from an older README into your config? Turning the knob removes them and takes over.
 </details>
 
 <details>
 <summary><b>WebRTC leaks?</b></summary>
 
-The tunnel is system-wide, so WebRTC's STUN requests go through it and show your VPN's exit IP, not your real
-one. A VPN can't change browser behaviour, though. To also hide your local address, set
-`media.peerconnection.ice.default_address_only` and `media.peerconnection.ice.no_host` to `true` in Firefox's
-`about:config`, or use Google's *WebRTC Network Limiter* extension in Chrome.
+Turn on **Block WebRTC leaks** in the tunnel's settings. It stops a browser from learning your real address over any
+connection other than the tunnel, which matters most for split tunnels and for IPv6 the tunnel doesn't carry. It only
+works while the tunnel is up. Calls to services you keep outside a split tunnel may connect more slowly.
+
+Check it on a page such as [browserleaks.com/webrtc](https://browserleaks.com/webrtc). Your address on the local
+network isn't covered, but current browsers hide that one themselves.
 </details>
 
 ## ⚠️ Known limits
@@ -168,17 +183,19 @@ one. A VPN can't change browser behaviour, though. To also hide your local addre
 - **The kernel module tracks your kernel:** each kernel update also pulls its `kernel-devel` (~60 MB) so DKMS can
   rebuild, and the first install may bring in the newest kernel.
 - **One tunnel at a time:** connecting one stops the other, since two full tunnels would fight over routes.
-- **The split-tunnel fix** only handles endpoints written as IPv4 addresses, not hostnames.
-- **No kill switch and no autostart yet.** If the tunnel drops, traffic goes out directly.
+- **No kill switch.** If the tunnel goes down, and for a moment while it reconnects, traffic goes out directly.
+- **Reconnecting, notifications and data used need the app running.** Closing the window is fine, it stays in the tray.
+- **The split-tunnel fix** covers IPv4 endpoints, by address or hostname.
+- **The speed test** downloads up to 25 MB from Cloudflare.
 
 ## 🧪 Develop & test
 
 ```bash
-python3 awg_gui.py --selftest   # name rules, formatting, the split-tunnel fix
+python3 awg_gui.py --selftest   # names, links, the split-tunnel fix, data used, and that the window loads
 ```
 
-CI runs the same self-test on every push. Screenshots in this README are the real UI rendered offscreen with
-mock tunnel data (documentation IPs).
+CI runs the same self-test on every push. Screenshots in this README are the real UI rendered with
+made-up tunnels (documentation IPs).
 
 ## 📄 License
 
